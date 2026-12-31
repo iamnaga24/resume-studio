@@ -22,7 +22,10 @@ export async function POST(req:Request){
  if(file.name.toLowerCase().endsWith(".docx")&&b.subarray(0,2).toString()==="PK"){
   checkZip(b);const mammoth=(await import("mammoth")).default;text=(await mammoth.extractRawText({buffer:b})).value;
  }else if(file.name.toLowerCase().endsWith(".pdf")&&b.subarray(0,5).toString()==="%PDF-"){
-  const pdfjs=await import("pdfjs-dist/legacy/build/pdf.mjs");const doc=await pdfjs.getDocument({data:new Uint8Array(b),isEvalSupported:false,useSystemFonts:true}).promise;
+  const pdfjs=await import("pdfjs-dist/legacy/build/pdf.mjs");
+  // Disable evaluation on PDF.js versions that still support this option.
+  const pdfOptions={data:new Uint8Array(b),useSystemFonts:true,isEvalSupported:false};
+  const doc=await pdfjs.getDocument(pdfOptions).promise;
   try{if(doc.numPages>8)throw new ApiError(400,"Maximum 8 pages.");for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);const content=await page.getTextContent();text+=content.items.map(item=>"str" in item?item.str+(item.hasEOL?"\n":" "):"").join("")+"\n";}}finally{await doc.destroy();}
  }else throw new ApiError(400,"Only PDF and DOCX files are supported.");
  text=text.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").trim();if(text.length<12)throw new ApiError(400,"No selectable text found. Fill the short form instead.");
