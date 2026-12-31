@@ -1,0 +1,5 @@
+{
+  "serverTypescriptSyntax": 23,
+  "errors": [],
+  "limitations": "Syntax only, not module resolution, JSX, typechecking, framework compilation or integration."
+}

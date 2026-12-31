@@ -1,0 +1,24 @@
+✔ only supplied evidence can appear in tailored resume (2.2928ms)
+✔ reject model-invented ID, text, malformed result and empty result (0.691932ms)
+✔ HMAC verifies exact raw payload; tampering fails (1.249202ms)
+✔ reject cross-origin and missing origin (0.272779ms)
+✔ token costs round upward in integer paise (0.38069ms)
+✔ seed pricing denominated in integer paise, no unlimited credits (1.160396ms)
+✔ evidence list capped and safe with absent sections (0.306923ms)
+✔ Indian mobile formats normalize to the identical E.164 binding (1.994523ms)
+✔ phone provided without confirmation never counts as verified (0.402472ms)
+✔ session must equal the currently active session and bound phone (0.327792ms)
+✔ same name is not same student if email, phone, college or evidence changes (0.511014ms)
+✔ export uses immutable identity and selected existing evidence only (1.436853ms)
+✔ same-name resume with another phone or email cannot export (0.54094ms)
+✔ cannot replace education, inject content, move skills to another section or remove education (0.404465ms)
+✔ old generation facts not in the master evidence are rejected (0.37528ms)
+✔ evidence may not contain another contact and preview masks phone (1.113198ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.356293
